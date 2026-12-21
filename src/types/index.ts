@@ -22,7 +22,8 @@ export interface ProductSpecs {
   frontage?: string;
   legal: string;
   handover: string;
-  policies: string[];
+  /** Điểm nổi bật về sản phẩm */
+  highlights: string[];
 }
 
 export interface ProductItem {

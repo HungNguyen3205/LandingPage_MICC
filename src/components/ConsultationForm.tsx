@@ -10,7 +10,7 @@ interface ConsultationFormProps {
 }
 
 const steps = [
-  { icon: FileText, title: 'Nhận bảng giá & quỹ căn', text: 'Quỹ căn còn trống, chính sách chiết khấu và phương án vay mới nhất.' },
+  { icon: FileText, title: 'Nhận bảng giá & quỹ căn', text: 'Quỹ căn còn trống, mặt bằng và bảng giá mới nhất.' },
   { icon: PhoneCall, title: 'Chuyên viên gọi lại', text: 'Tư vấn đúng nhu cầu: nghỉ dưỡng, cho thuê hay đầu tư.' },
   { icon: CalendarCheck, title: 'Tham quan Làng Vân', text: 'Hỗ trợ đưa đón, xem biển, cáp treo và từng phân khu thực tế.' },
 ];

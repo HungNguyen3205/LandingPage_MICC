@@ -174,21 +174,14 @@
   [data-reveal] { opacity: 1; transform: none; }
 }
 
-/* ---------- Quỹ căn: dải trượt ngang ---------- */
-.unit-track { scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-padding-inline: 1rem; }
-.unit-track::-webkit-scrollbar { display: none; }
-@media (min-width: 1024px) {
-  .unit-track { scroll-padding-inline: max(2rem, calc((100vw - 1240px) / 2 + 2rem)); }
-}
-
-/* ---------- Popup chiến dịch ---------- */
+/* ---------- Popup xin số điện thoại ---------- */
 .popup-backdrop { animation: popup-fade .35s ease-out both; }
 .popup-card { animation: popup-rise .55s .05s cubic-bezier(.2, .8, .2, 1) both; }
 @keyframes popup-fade { from { opacity: 0; } to { opacity: 1; } }
 .popup-fade-in { animation: popup-fade .4s ease-out both; }
 /* Thẻ form trồi lên sau thẻ ảnh một nhịp */
 .popup-panel { animation: popup-rise .6s .35s cubic-bezier(.2, .8, .2, 1) both; }
-/* Chữ vàng ánh kim cho câu kêu gọi voucher trên nền xanh */
+/* Chữ vàng ánh kim cho câu dẫn trong popup trên nền xanh */
 .gold-text {
   background: linear-gradient(90deg, #c8a46b 0%, #f3dfb2 50%, #c8a46b 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;

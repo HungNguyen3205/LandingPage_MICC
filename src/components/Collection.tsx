@@ -255,24 +255,19 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onSelect }) => {
               </div>
             </div>
 
-            {/* Sales Policies Box */}
+            {/* Điểm nổi bật sản phẩm */}
             <div className="bg-champagne/10 border border-champagne/30 rounded p-2.5 sm:p-3 mb-2">
               <div className="flex items-center space-x-1.5 text-champagne text-[10px] font-mono tracking-wider uppercase mb-1.5 font-semibold">
                 <Sparkles className="w-3 h-3 text-champagne shrink-0" />
-                <span>CHÍNH SÁCH TỪ 05/10/2026</span>
+                <span>ĐIỂM NỔI BẬT</span>
               </div>
               <ul className="space-y-1 text-[11px] text-sand/90 font-light">
-                {product.specs?.policies.map((policy) => (
-                  <li key={policy} className="flex items-start space-x-1.5 leading-tight">
+                {product.specs?.highlights.map((item) => (
+                  <li key={item} className="flex items-start space-x-1.5 leading-tight">
                     <Check className="w-3 h-3 text-champagne shrink-0 mt-0.5 stroke-[2.5]" />
-                    <span className="line-clamp-1">{policy}</span>
+                    <span className="line-clamp-1">{item}</span>
                   </li>
-                )) || (
-                  <li className="flex items-start space-x-1.5">
-                    <Check className="w-3 h-3 text-champagne shrink-0 mt-0.5" />
-                    <span>Liên hệ để nhận chính sách mới nhất</span>
-                  </li>
-                )}
+                ))}
               </ul>
             </div>
           </div>
@@ -348,7 +343,7 @@ export const Collection: React.FC<CollectionProps> = ({ onSelectProduct }) => {
           <div className="mt-6 md:mt-0 flex flex-col md:items-end space-y-2">
             <div className="inline-flex items-center px-3 py-1.5 rounded-full bg-forest text-champagne-light text-xs font-medium border border-champagne/30 shadow-sm">
               <RotateCw className="w-3.5 h-3.5 mr-2 text-champagne animate-spin-slow" />
-              <span>Di chuột hoặc chạm vào thẻ để lật xem thông số & chính sách</span>
+              <span>Di chuột hoặc chạm vào thẻ để lật xem thông số & điểm nổi bật</span>
             </div>
             <span className="text-[11px] text-ink-muted">
               * Mức giá công bố tham khảo theo bảng giá phân phối chính thức

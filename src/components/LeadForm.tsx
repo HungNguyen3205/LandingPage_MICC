@@ -6,7 +6,7 @@ import { leadService } from '../services/consultationService';
 import { Send, AlertCircle, ArrowRight, Loader2, Sparkles, X, Home } from 'lucide-react';
 
 const unitNote = (u: SelectedUnit) =>
-  `Tôi quan tâm căn ${u.code} – ${u.type} ${u.zone} (${u.priceLabel} ${u.price} tỷ). Nhờ chuyên viên tư vấn tình trạng căn, chính sách áp dụng và sắp xếp lịch tham quan.`;
+  `Tôi quan tâm căn ${u.code} – ${u.type} ${u.zone} (${u.priceLabel} ${u.price} tỷ). Nhờ chuyên viên tư vấn tình trạng căn và sắp xếp lịch tham quan.`;
 
 interface LeadFormProps {
   preSelectedProduct?: string;

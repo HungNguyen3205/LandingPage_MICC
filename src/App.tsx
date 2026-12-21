@@ -37,7 +37,7 @@ export function App() {
         <main className="flex-grow">
           <Routes>
             <Route path="/" element={<HomePage />} />
-            {/* Trang liên hệ & chính sách cũ đã bỏ: link cũ chuyển về form đăng ký trên trang chủ */}
+            {/* Các trang phụ cũ đã bỏ: link cũ chuyển về trang chủ */}
             <Route path="/lien-he" element={<Navigate to="/#lien-he" replace />} />
             <Route path="/chinh-sach-bao-mat" element={<Navigate to="/" replace />} />
             <Route path="/dang-ky-thanh-cong" element={<SuccessPage />} />

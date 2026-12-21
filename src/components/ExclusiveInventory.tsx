@@ -236,7 +236,7 @@ export const ExclusiveInventory = ({ onSelectUnit }: Props) => {
         isOpen={gallery !== null}
         onClose={() => setGallery(null)}
         onNavigate={setGalleryIndex}
-        note="* Giá và chính sách theo thời điểm phát hành, vui lòng liên hệ để cập nhật mới nhất"
+        note="* Giá theo thời điểm phát hành, vui lòng liên hệ để cập nhật mới nhất"
       />
     </section>
   );

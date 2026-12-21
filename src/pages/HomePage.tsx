@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Hero } from '../components/Hero';
 import { ValueStrip } from '../components/ValueStrip';
@@ -10,13 +10,13 @@ import { Gallery } from '../components/Gallery';
 import { Experiences } from '../components/Experiences';
 import { StoryCta } from '../components/StoryCta';
 import { JourneyBar } from '../components/JourneyBar';
-import { SalesPolicy } from '../components/SalesPolicy';
-import { UnitShowcase } from '../components/UnitShowcase';
-import { ExclusiveInventory } from '../components/ExclusiveInventory';
 import { featureFlags } from '../data/projectData';
 import { FAQ } from '../components/FAQ';
 import { ConsultationForm } from '../components/ConsultationForm';
 import type { SelectedUnit } from '../types';
+
+// Section Quỹ căn đang tắt: tải riêng (lazy), chỉ tải khi bật lại featureFlags.showExclusiveInventory
+const ExclusiveInventory = lazy(() => import('../components/ExclusiveInventory').then((m) => ({ default: m.ExclusiveInventory })));
 
 /** Fade-up each section's content the first time it scrolls into view. */
 const useScrollReveal = (root: React.RefObject<HTMLDivElement | null>) => {
@@ -85,11 +85,11 @@ export const HomePage: React.FC = () => {
       {/* Một ngày ở Làng Vân */}
       <Experiences />
 
-      {/* Quỹ căn: 3 phân khu theo sheet của khách (thay cho dải poster cũ) */}
-      {featureFlags.showExclusiveInventory ? (
-        <ExclusiveInventory onSelectUnit={handleSelectUnit} />
-      ) : (
-        featureFlags.showUnitShowcase && <UnitShowcase />
+      {/* Quỹ căn: 3 phân khu theo sheet của khách */}
+      {featureFlags.showExclusiveInventory && (
+        <Suspense fallback={null}>
+          <ExclusiveInventory onSelectUnit={handleSelectUnit} />
+        </Suspense>
       )}
 
       {/* Bridge → lead form */}
@@ -108,18 +108,14 @@ export const HomePage: React.FC = () => {
 
       {/* 02. Product Collection */}
       <Collection onSelectProduct={handleSelectProduct} />
-      {/* Tạm ẩn theo yêu cầu khách — bật lại bằng featureFlags.showPriceList trong projectData.ts */}
-      {featureFlags.showPriceList && (
-        <SalesPolicy onSelectUnit={handleSelectUnit} onSelectProduct={handleSelectProduct} />
-      )}
 
       {/* Bridge → lead form */}
       <StoryCta
         image="/images/lang-van/ga-cap-treo.webp"
         eyebrow="Quỹ căn cập nhật mỗi ngày"
-        script="Giữ chỗ hôm nay"
+        script="Ghé thăm nhà mẫu"
         title="Căn đẹp view biển không chờ ai."
-        text="Để lại số điện thoại để nhận quỹ căn còn trống, chính sách chiết khấu và phương án vay mới nhất ngay trong ngày."
+        text="Để lại số điện thoại để nhận quỹ căn còn trống, mặt bằng và bảng giá mới nhất ngay trong ngày."
         cta="Nhận quỹ căn mới nhất"
       />
 

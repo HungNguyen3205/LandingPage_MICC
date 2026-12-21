@@ -1,9 +1,9 @@
 /**
  * Quỹ hàng độc quyền 3 phân khu Bạch Vân · Đảo Ngọc · Vịnh Mây.
  * Nguồn: Google Sheet quỹ hàng của khách (13/11/2026), mỗi căn một thư mục Drive.
- * Chỉ dùng ảnh .png trong thư mục (poster căn + mặt bằng); các file bảng giá vay .jpg/.PNG bỏ qua.
+ * Chỉ dùng ảnh .png trong thư mục (ảnh căn + mặt bằng).
  * Ảnh: public/images/quy-hang/<slug>.webp (lớn), <slug>-sm.webp (thẻ), <slug>-1.webp, -2… (mặt bằng, theo thứ tự `extras`).
- * Cột nội bộ của sheet (thưởng sale, giỏ bank, ngày ký, PTG) cố ý không đưa lên web.
+ * Các cột nội bộ của sheet cố ý không đưa lên web.
  */
 
 export type InventoryZoneId = 'bach-van' | 'dao-ngoc' | 'vinh-may';

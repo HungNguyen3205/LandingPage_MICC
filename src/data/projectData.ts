@@ -23,28 +23,20 @@ export const projectMeta: ProjectMetadata = {
 
 /**
  * Bật/tắt các phần trên trang mà không cần xóa code.
- * showPriceList: section "Quỹ căn & chính sách bán hàng" (#bang-gia) + mục "Bảng giá" trên menu.
- *   Tạm ẩn theo yêu cầu khách (11/2026) — đổi thành true để hiện lại.
+ * showExclusiveInventory: section Quỹ căn (#quy-can), dữ liệu ở src/data/exclusiveInventory.ts.
+ *   TẮT từ 21/12/2026: chỉ quảng cáo sản phẩm. Bật lại khi có ảnh từng căn mới, chỉ có thông tin sản phẩm.
  */
 export const featureFlags = {
-  showPriceList: false,
-  /**
-   * Quỹ căn (#quy-can): 54 căn Bạch Vân · Đảo Ngọc · Vịnh Mây theo sheet của khách, dữ liệu ở src/data/exclusiveInventory.ts.
-   * Thay cho dải 13 poster cũ (UnitShowcase) theo yêu cầu khách 13/11/2026 — chỉ hiện một trong hai.
-   */
-  showExclusiveInventory: true,
-  /** Dải 13 poster cũ trượt ngang — chỉ dùng khi tắt showExclusiveInventory */
-  showUnitShowcase: false,
+  showExclusiveInventory: false,
 };
 
 export const navigationItems: NavItem[] = [
   { label: 'Trải nghiệm', href: '/#trai-nghiem' },
-  ...(featureFlags.showExclusiveInventory || featureFlags.showUnitShowcase ? [{ label: 'Quỹ căn', href: '/#quy-can' }] : []),
+  ...(featureFlags.showExclusiveInventory ? [{ label: 'Quỹ căn', href: '/#quy-can' }] : []),
   { label: 'Sản phẩm', href: '/#bo-suu-tap' },
   { label: 'Tiện ích', href: '/#tien-ich' },
   { label: 'Vị trí', href: '/#vi-tri' },
   { label: 'Thư viện', href: '/#thu-vien' },
-  ...(featureFlags.showPriceList ? [{ label: 'Bảng giá', href: '/#bang-gia' }] : []),
   { label: 'Liên hệ', href: '/#lien-he' },
 ];
 
@@ -121,10 +113,10 @@ export const productsData: ProductItem[] = [
       view: 'Tây Nam',
       legal: 'Giá TTTĐ',
       handover: 'Theo quỹ căn',
-      policies: [
-        'Chiết khấu thanh toán sớm 13%/năm',
-        'Vay 70% hỗ trợ lãi suất 18 – 60 tháng',
-        'Bảo lãnh ngân hàng 0,5% · VinClub đến 0,9%',
+      highlights: [
+        'Dinh thự đơn lập trên triền đồi',
+        'Cảm hứng Malibu Hills',
+        'XD 463 – 492,7 m² · hướng Tây Nam',
       ],
     },
   },
@@ -137,7 +129,7 @@ export const productsData: ProductItem[] = [
     priceNote: 'Từ 5,781 tỷ',
     description: 'Nhà phố 4 tầng dưới chân đồi Vịnh Mây, cạnh tổ hợp Malibu Wellness Hub 1,6 ha. Mức giá vào cửa thấp nhất trong các quỹ căn đang mở bán.',
     image: '/images/trien-nui.webp',
-    tags: ['Giá tốt nhất', 'Quỹ độc quyền', 'Giá TTTĐ', '5 căn'],
+    tags: ['Chân đồi Vịnh Mây', 'Quỹ độc quyền', 'Giá TTTĐ', '5 căn'],
     specs: {
       subdivision: 'Phân khu Vịnh Mây (VM · ĐLHV)',
       floors: '4 tầng · XD 213 – 245 m²',
@@ -145,10 +137,10 @@ export const productsData: ProductItem[] = [
       view: 'Tây Nam / Đông Bắc',
       legal: 'Giá TTTĐ',
       handover: 'Theo quỹ căn',
-      policies: [
-        'Chiết khấu thanh toán sớm 13%/năm',
-        'Vay 70% hỗ trợ lãi suất 18 – 60 tháng',
-        'Bảo lãnh ngân hàng 0,5% · VinClub đến 0,9%',
+      highlights: [
+        'Cạnh Malibu Wellness Hub 1,6 ha',
+        'Nhà phố 4 tầng dưới chân đồi',
+        'XD 213 – 245 m²',
       ],
     },
   },
@@ -159,9 +151,9 @@ export const productsData: ProductItem[] = [
     categoryLabel: 'Nhà liền kề',
     area: 'Đất 80 m²',
     priceNote: 'Từ 8,592 tỷ',
-    description: 'Nhà phố 4 tầng giữa khu Bạch Vân với hồ và suối cảnh quan. Áp dụng chính sách giãn xây / thô xây luôn, ưu đãi về ở sớm 10% cho 345 căn thô xây luôn.',
+    description: 'Nhà phố 4 tầng giữa khu Bạch Vân với hồ và suối cảnh quan. Bàn giao theo phương án giãn xây hoặc thô xây luôn.',
     image: '/images/bach-van.webp',
-    tags: ['Quỹ chung', 'Về ở sớm 10%', 'Giá Full', '8 căn'],
+    tags: ['Quỹ chung', 'Hồ & suối', 'Giá Full', '8 căn'],
     specs: {
       subdivision: 'Phân khu Bạch Vân (ĐLHV)',
       floors: '4 tầng · XD 242,6 – 244,9 m²',
@@ -169,10 +161,10 @@ export const productsData: ProductItem[] = [
       view: 'Tây Bắc / Tây Nam / Đông Nam',
       legal: 'Giá Full',
       handover: 'Giãn xây / Thô xây luôn',
-      policies: [
-        'Chiết khấu thanh toán sớm 13%/năm',
-        'Về ở sớm 10% (345 căn thô xây luôn)',
-        'Vay 70% hỗ trợ lãi suất · VinClub đến 0,9%',
+      highlights: [
+        'Giữa hồ & suối cảnh quan',
+        'Nhà phố 4 tầng · đất 80 m²',
+        'Giãn xây / Thô xây luôn',
       ],
     },
   },
@@ -183,9 +175,9 @@ export const productsData: ProductItem[] = [
     categoryLabel: 'Nhà liền kề',
     area: 'Đất 70 – 80 m²',
     priceNote: 'Từ 11,080 tỷ',
-    description: 'Quỹ căn hoàn thiện xây luôn khu 3 Đảo Ngọc, lấy cảm hứng Costa Smeralda, bên vịnh biển và công viên chủ đề. Có lựa chọn cam kết tiền thuê 7%/năm.',
+    description: 'Quỹ căn hoàn thiện xây luôn khu 3 Đảo Ngọc, lấy cảm hứng Costa Smeralda, bên vịnh biển và công viên chủ đề.',
     image: '/images/dao-ngoc.webp',
-    tags: ['Quỹ chung', 'Thuê 7%/năm', 'Giá Full', '18 căn'],
+    tags: ['Quỹ chung', 'Gần biển', 'Giá Full', '18 căn'],
     specs: {
       subdivision: 'Phân khu Đảo Ngọc · Khu 3',
       floors: '4 tầng · XD 192,3 – 254 m²',
@@ -193,10 +185,10 @@ export const productsData: ProductItem[] = [
       view: 'Tây Nam / Đông Bắc',
       legal: 'Giá Full',
       handover: 'Hoàn thiện xây luôn',
-      policies: [
-        'Chiết khấu thanh toán sớm 13%/năm',
-        'Về ở sớm 10% (có điều kiện)',
-        'Cam kết tiền thuê 7%/năm (có điều kiện)',
+      highlights: [
+        'Bên vịnh biển & công viên chủ đề',
+        'Cảm hứng Costa Smeralda',
+        'Hoàn thiện xây luôn khu 3',
       ],
     },
   },
@@ -306,8 +298,8 @@ export const faqData: FAQItem[] = [
   },
   {
     id: 'faq-2',
-    question: 'Chính sách bán hàng và ưu đãi tài chính của dự án như thế nào?',
-    answer: 'Chính sách áp dụng từ 05/10/2026: chiết khấu thanh toán sớm 13%/năm, vay 70% với các phương án hỗ trợ lãi suất 18 – 60 tháng, bảo lãnh ngân hàng 0,5% và ưu đãi VinClub đến 0,9%. Bạch Vân và Đảo Ngọc có thêm ưu đãi về ở sớm 10%; Đảo Ngọc có cam kết tiền thuê 7%/năm. Một số ưu đãi áp dụng có điều kiện theo từng quỹ căn.',
+    question: 'Ba phân khu Vịnh Mây, Bạch Vân và Đảo Ngọc khác nhau thế nào?',
+    answer: 'Vịnh Mây nằm trên triền đồi, lấy cảm hứng Malibu Hills, có cả biệt thự đơn lập và nhà liền kề cạnh tổ hợp Malibu Wellness Hub 1,6 ha. Bạch Vân là nhà phố 4 tầng giữa hồ và suối cảnh quan. Đảo Ngọc ở sát vịnh biển và công viên chủ đề, lấy cảm hứng Costa Smeralda, bàn giao hoàn thiện xây luôn.',
   },
   {
     id: 'faq-3',
@@ -317,7 +309,7 @@ export const faqData: FAQItem[] = [
   {
     id: 'faq-4',
     question: 'Làm thế nào để tôi nhận bảng giá và đăng ký lịch xem thực tế?',
-    answer: 'Quý khách vui lòng để lại thông tin trong biểu mẫu đăng ký tư vấn hoặc liên hệ trực tiếp hotline 0905 688 070. Chuyên viên tư vấn F1 sẽ gửi trọn bộ tài liệu chi tiết, mặt bằng phân lô, bảng giá ngoại giao và hỗ trợ đưa đón quý khách tham quan thực tế.',
+    answer: 'Quý khách vui lòng để lại thông tin trong biểu mẫu đăng ký tư vấn hoặc liên hệ trực tiếp hotline 0905 688 070. Chuyên viên tư vấn F1 sẽ gửi trọn bộ tài liệu chi tiết, mặt bằng phân lô, bảng giá và hỗ trợ đưa đón quý khách tham quan thực tế.',
   },
 ];
 

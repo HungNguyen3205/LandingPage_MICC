@@ -3,14 +3,14 @@ import { useLocation } from 'react-router-dom';
 import { CheckCircle2, Loader2, X } from 'lucide-react';
 import { leadService } from '../services/consultationService';
 
-/** Popup chiến dịch "Cơ hội cuối năm 2026" chỉ xin số điện thoại. Lead đi chung đường /api/consultation → Telegram + Google Sheet. */
+/** Popup giới thiệu dự án, chỉ xin số điện thoại. Lead đi chung đường /api/consultation → Telegram + Google Sheet. */
 
 const SHOW_DELAY_MS = 600; // vào web là hiện (chờ một nhịp cho trang kịp hiện)
 const HIDDEN_ON = ['/dang-ky-thanh-cong'];
 const PHONE_REGEX = /^(0|\+84)(3|5|7|8|9)[0-9]{8}$/;
 
-// Các backend đều bắt buộc họ tên ≥ 2 ký tự: dùng tên tạm để Telegram/Sheet nhận ra lead voucher từ popup
-const POPUP_NAME = '🎫 Khách có voucher';
+// Các backend đều bắt buộc họ tên ≥ 2 ký tự: dùng tên tạm để Telegram/Sheet nhận ra lead từ popup
+const POPUP_NAME = '📱 Khách để lại SĐT';
 const PAGE_LABELS: Record<string, string> = { '/': 'Trang chủ' };
 
 export const PhonePopup: React.FC = () => {
@@ -80,9 +80,9 @@ export const PhonePopup: React.FC = () => {
         email: '',
         product: 'Cần tư vấn thêm',
         preferredTime: 'Bất kỳ thời gian phù hợp',
-        notes: 'Khách có voucher Vinhomes, để lại SĐT qua popup. Cần gọi lại tư vấn cách sử dụng voucher.',
+        notes: 'Khách để lại SĐT qua popup. Cần gọi lại tư vấn dự án.',
         consentAgreed: true,
-        pageSource: `Popup Voucher · ${PAGE_LABELS[pathname] ?? pathname}`,
+        pageSource: `Popup · ${PAGE_LABELS[pathname] ?? pathname}`,
         _hp_company: honeypot,
       });
 
@@ -90,7 +90,7 @@ export const PhonePopup: React.FC = () => {
         setDone(
           result.isDemo
             ? 'Bản demo: số đã được kiểm tra nhưng chưa gửi đến chuyên viên.'
-            : 'Chuyên viên sẽ gọi lại Anh/Chị sớm nhất để hướng dẫn sử dụng voucher.'
+            : 'Chuyên viên sẽ gọi lại Anh/Chị sớm nhất để tư vấn dự án.'
         );
       } else {
         setError(result.message);
@@ -117,19 +117,19 @@ export const PhonePopup: React.FC = () => {
         aria-describedby="phone-popup-desc"
         className="popup-card relative isolate aspect-square w-[min(480px,calc(100vw-2rem),calc(100dvh-2rem))] overflow-hidden rounded-[22px] bg-sand shadow-[0_30px_80px_-20px_rgba(0,0,0,.75)] ring-1 ring-champagne/50 [container-type:inline-size]"
       >
-        {/* Ảnh chiến dịch phủ toàn thẻ; chữ trong ảnh được nhắc lại ở tiêu đề ẩn + alt cho Google và trình đọc màn hình */}
+        {/* Ảnh sản phẩm phủ toàn thẻ; chữ trong ảnh được nhắc lại ở tiêu đề ẩn + alt cho Google và trình đọc màn hình */}
         <img
-          src="/images/popup/co-hoi-cuoi-nam-2026.webp"
-          srcSet="/images/popup/co-hoi-cuoi-nam-2026-480.webp 480w, /images/popup/co-hoi-cuoi-nam-2026.webp 800w"
+          src="/images/vinh-bien-800.webp"
+          srcSet="/images/vinh-bien-480.webp 480w, /images/vinh-bien-800.webp 800w"
           sizes="(max-width: 512px) calc(100vw - 2rem), 480px"
           width={800}
           height={800}
-          alt="Cơ hội cuối năm 2026 – Chốt ngay giữ đặc quyền tại Vinhomes Hai Van Bay cùng MICC Group và NexMe, phối cảnh khu biệt thự đồi ven biển"
+          alt="Vịnh biển – mở rộng tầm nhìn: biệt thự phân khu Vịnh Mây, Vinhomes Hải Vân Bay, ban công hướng vịnh biển"
           decoding="async"
           className="absolute inset-0 -z-10 h-full w-full object-cover"
         />
         <h2 id="phone-popup-title" className="sr-only">
-          Cơ hội cuối năm 2026 – Chốt ngay giữ đặc quyền
+          Vinhomes Hải Vân Bay – Vịnh biển mở rộng tầm nhìn
         </h2>
 
         <button
@@ -141,9 +141,9 @@ export const PhonePopup: React.FC = () => {
           <X className="h-[max(14px,3.6cqw)] w-[max(14px,3.6cqw)]" strokeWidth={1.75} aria-hidden="true" />
         </button>
 
-        {/* Vùng phong cảnh bên dưới dòng "Chốt ngay giữ đặc quyền": thẻ form căn giữa theo chiều dọc vùng này */}
+        {/* Vùng bên dưới dòng "Mở rộng tầm nhìn" trong ảnh: thẻ form căn giữa theo chiều dọc vùng này */}
         <div className="absolute inset-x-[9%] top-[46%] bottom-[5%] flex items-center">
-        {/* Thẻ kính xanh rừng viền vàng champagne (tông của vé vàng trong ảnh) */}
+        {/* Thẻ kính xanh rừng viền vàng champagne */}
         <div className="popup-panel relative w-full rounded-[3.6cqw] bg-gradient-to-b from-forest-dark/80 to-forest-dark/90 p-[max(4px,1cqw)] shadow-[0_24px_50px_-18px_rgba(0,0,0,.75)] ring-1 ring-champagne/60 backdrop-blur-md">
           <div className="relative rounded-[2.8cqw] border border-champagne/25 px-[max(12px,3.6cqw)] pt-[max(10px,2.8cqw)] pb-[max(10px,2.4cqw)] text-center">
             {/* Viên kim cương nhỏ đính trên mép thẻ */}
@@ -170,18 +170,18 @@ export const PhonePopup: React.FC = () => {
             ) : (
               <>
                 <div id="phone-popup-desc" className="mb-[2.2cqw]">
-                  {/* Câu kêu gọi vận dụng voucher: chữ vàng ánh kim cùng tông nút */}
+                  {/* Câu dẫn về sản phẩm: chữ vàng ánh kim cùng tông nút */}
                   {/* Mỗi kiểu chữ một dòng: serif in hoa nhẹ → chữ viết tay vàng → serif nghiêng */}
                   <p className="font-serif text-[max(15px,4.4cqw)] leading-tight tracking-wide text-white">
-                    Tận dụng tối đa
+                    Sống như
                   </p>
                   <p className="-mt-[.6cqw] leading-none">
                     <span className="gold-text inline-block px-[1.5cqw] pb-[.8cqw] pt-[.4cqw] font-['Great_Vibes'] text-[max(26px,7.6cqw)]">
-                      voucher của bạn
+                      một kỳ nghỉ
                     </span>
                   </p>
                   <span className="mx-auto mt-[.4cqw] mb-[1.4cqw] block h-px w-[22cqw] bg-gradient-to-r from-transparent via-champagne/70 to-transparent" aria-hidden="true" />
-                  {/* Serif cổ điển in hoa giống dòng "CƠ HỘI CUỐI NĂM 2026" trong ảnh */}
+                  {/* Serif cổ điển in hoa */}
                   <p className="font-['Cormorant_Garamond'] text-[max(12px,3.3cqw)] font-bold uppercase leading-snug tracking-[.06em] text-champagne-light [text-wrap:balance]">
                     Để lại số điện thoại để được tư vấn
                   </p>
