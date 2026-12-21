@@ -156,7 +156,7 @@ Mỗi lần deploy:
 ```bash
 cd ~/micc-deploy && bash deploy.sh
 ```
-`deploy.sh` tự tìm thư mục web (nơi có `api/config.local.php`), kéo bản build mới nhất rồi đồng bộ sang. File không còn trong bản build (asset cũ, ảnh đã gỡ) sẽ bị xóa; `config.local.php`, `.well-known`, `cgi-bin`, `error_log` được giữ nguyên. Nếu nó báo không xác định được thư mục web thì chỉ định tay: `WEB=~/duong/dan bash deploy.sh`. Script gốc nằm ở `scripts/server-deploy.sh`.
+`deploy.sh` kéo bản build mới nhất rồi đồng bộ sang thư mục web `~/vinhomeshaivanbaydanang.vn` (dừng lại nếu thư mục đó không có `api/config.local.php`). File không còn trong bản build (asset cũ, ảnh đã gỡ) sẽ bị xóa; `config.local.php`, `.well-known`, `cgi-bin`, `error_log` được giữ nguyên. Thư mục web đổi chỗ thì chỉ định tay: `WEB=~/duong/dan bash deploy.sh`. Script gốc nằm ở `scripts/server-deploy.sh`.
 
 Quay lại bản trước: trên máy `git revert` commit lỗi ở `main`, push, chạy lại `bash scripts/publish-deploy.sh`; trên server chạy lại `bash deploy.sh`.
 

@@ -10,19 +10,9 @@ main() {
 
   cd "$(dirname "$0")"
 
-  # Thư mục web = nơi đang có api/config.local.php (token thật). Đặt WEB=... để chỉ định tay.
-  if [ -z "${WEB:-}" ]; then
-    local found=()
-    for d in "$HOME/vinhomeshaivanbaydanang.vn" "$HOME/vinhomeshaivanbaydanang.vn/public_html" "$HOME/domains/vinhomeshaivanbaydanang.vn/public_html" "$HOME/public_html"; do
-      [ -f "$d/api/config.local.php" ] && found+=("$d")
-    done
-    if [ "${#found[@]}" -ne 1 ]; then
-      echo "Không xác định được thư mục web (tìm thấy ${#found[@]} chỗ có api/config.local.php: ${found[*]:-không có})." >&2
-      echo "Chạy lại kèm đường dẫn, ví dụ:  WEB=~/vinhomeshaivanbaydanang.vn bash deploy.sh" >&2
-      exit 1
-    fi
-    WEB="${found[0]}"
-  fi
+  # Thư mục web trên hosting. Đặt WEB=... trước lệnh để chỉ định chỗ khác.
+  WEB="${WEB:-$HOME/vinhomeshaivanbaydanang.vn}"
+  # Chốt an toàn: chỉ đồng bộ (có xóa file) vào thư mục đang có token thật api/config.local.php
   if [ ! -f "$WEB/api/config.local.php" ] || [ "$(cd "$WEB" && pwd)" = "$(cd "$HOME" && pwd)" ]; then
     echo "DỪNG: $WEB không phải thư mục web (thiếu api/config.local.php)." >&2
     exit 1
