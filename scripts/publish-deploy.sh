@@ -32,6 +32,8 @@ fi
 git -C "$WT" rm -rqf --ignore-unmatch . >/dev/null
 cp -r dist/. "$WT"/
 rm -f "$WT/api/config.local.php"
+# Script chạy trên server: cd ~/micc-deploy && bash deploy.sh (rsync bỏ qua file này, không lên thư mục web)
+cp scripts/server-deploy.sh "$WT/deploy.sh"
 
 if git -C "$WT" ls-files --others --cached | grep -q "config.local.php"; then
   echo "DỪNG: config.local.php lọt vào nhánh deploy." >&2
