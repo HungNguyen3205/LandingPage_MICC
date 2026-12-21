@@ -29,7 +29,7 @@ else
 fi
 
 # Thay toàn bộ nội dung nhánh bằng dist/ mới (kể cả file ẩn .htaccess)
-git -C "$WT" rm -rq --ignore-unmatch . >/dev/null
+git -C "$WT" rm -rqf --ignore-unmatch . >/dev/null
 cp -r dist/. "$WT"/
 rm -f "$WT/api/config.local.php"
 
