@@ -135,6 +135,32 @@ Compress-Archive -Path dist\* -DestinationPath micc-azdigi.zip -Force
 
 Muốn quay lại bản cũ: giữ lại file zip của lần deploy trước trên máy, upload và giải nén lại y như trên.
 
+### 4.3. Cách khác: deploy bằng git qua SSH (không cần zip)
+
+Bản build được đẩy lên nhánh `deploy` của repo `HungNguyen3205/LandingPage_MICC`. Server chỉ kéo nhánh đó về rồi đồng bộ sang thư mục web, không cần Node trên hosting. Nhánh `deploy` không bao giờ chứa `config.local.php`; server giữ bản riêng.
+
+**Trên máy** (sau khi đã commit và push `main`):
+```bash
+bash scripts/publish-deploy.sh
+```
+
+**Trên server** (SSH, user `khoaluan`). Thư mục web là thư mục có `index.html`, `api/`, `assets/`; ở dưới gọi là `WEB`.
+
+Lần đầu:
+```bash
+git clone -b deploy --depth 1 https://github.com/HungNguyen3205/LandingPage_MICC.git ~/micc-deploy
+```
+
+Mỗi lần deploy:
+```bash
+WEB=~/vinhomeshaivanbaydanang.vn   # sửa nếu thư mục web khác
+cd ~/micc-deploy && git fetch --depth 1 origin deploy && git reset --hard origin/deploy
+rsync -a --delete --exclude '.git' --exclude 'api/config.local.php' --exclude '.well-known' --exclude 'cgi-bin' --exclude 'error_log' ~/micc-deploy/ "$WEB"/
+```
+`--delete` xóa các file trên server không còn trong bản build (asset cũ, ảnh đã gỡ). Lần đầu nên chạy thử với `-n` (`rsync -an --delete ...`) để xem danh sách sẽ xóa trước.
+
+Quay lại bản trước: `cd ~/micc-deploy && git fetch --depth 2 origin deploy && git reset --hard origin/deploy~1`, rồi chạy lại lệnh `rsync`.
+
 ---
 
 ## 5. Kiểm tra sau mỗi lần deploy
